@@ -1,6 +1,6 @@
 [package]
 name = "langtrain-studio-desktop"
-version = "1.1.0"
+version = "1.1.1"
 description = "Langtrain Studio — Local AI model inference, fine-tuning, and agent execution"
 authors = ["Langtrain"]
 edition = "2021"
