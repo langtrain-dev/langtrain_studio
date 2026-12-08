@@ -1,6 +1,6 @@
 # Langtrain Studio
 
-`github.com/langtrain-ai/langtrain_studio`, cloned as `langtrain_studio/`.
+`github.com/langtrain-dev/langtrain_studio`, cloned as `langtrain_studio/`.
 
 One desktop app for **macOS, Windows and Linux**, with the Langtrain engine
 built in. Every change here ships to all three platforms from the same code.
