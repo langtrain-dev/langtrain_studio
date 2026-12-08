@@ -152,22 +152,16 @@ fn disk_free_gb() -> f64 {
 
     #[cfg(windows)]
     {
-        use std::ffi::OsStr;
-        use std::os::windows::ffi::OsStrExt;
-        let wide: Vec<u16> = OsStr::new(dir.to_string_lossy().as_ref())
-            .encode_wide()
-            .chain(std::iter::once(0))
-            .collect();
-        let mut free_bytes: u64 = 0;
-        unsafe {
-            winapi::um::fileapi::GetDiskFreeSpaceExW(
-                wide.as_ptr(),
-                std::ptr::null_mut(),
-                std::ptr::null_mut(),
-                &mut free_bytes as *mut u64 as *mut _,
-            );
-        }
-        free_bytes as f64 / 1_073_741_824.0
+        // Free space on the volume that holds the models directory: the disk
+        // with the longest mount point that prefixes the path.
+        let disks = sysinfo::Disks::new_with_refreshed_list();
+        disks
+            .list()
+            .iter()
+            .filter(|d| dir.starts_with(d.mount_point()))
+            .max_by_key(|d| d.mount_point().as_os_str().len())
+            .map(|d| d.available_space() as f64 / 1_073_741_824.0)
+            .unwrap_or(0.0)
     }
 }
 
