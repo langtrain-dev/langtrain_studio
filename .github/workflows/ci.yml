@@ -102,6 +102,8 @@ jobs:
           echo "CMAKE_GENERATOR=Ninja" >> "$GITHUB_ENV"
           echo "CC=clang-cl" >> "$GITHUB_ENV"
           echo "CXX=clang-cl" >> "$GITHUB_ENV"
+          # clang-cl rejects try/throw unless C++ exceptions are on (cl only warns).
+          echo "CXXFLAGS=/EHsc" >> "$GITHUB_ENV"
           clang-cl --version
       # Engine, native kernels (NEON on arm64, AVX2 on x64), server and UI; no llama.cpp build.
       - run: cargo test --workspace --no-default-features --release

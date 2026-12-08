@@ -187,6 +187,8 @@ jobs:
           echo "CMAKE_GENERATOR=Ninja" >> "$GITHUB_ENV"
           echo "CC=clang-cl" >> "$GITHUB_ENV"
           echo "CXX=clang-cl" >> "$GITHUB_ENV"
+          # clang-cl rejects try/throw unless C++ exceptions are on (cl only warns).
+          echo "CXXFLAGS=/EHsc" >> "$GITHUB_ENV"
           clang-cl --version
       # Portable binaries: no -C target-cpu=native. The native engine picks
       # SIMD kernels at runtime; llama.cpp is built with GGML_NATIVE=OFF.
