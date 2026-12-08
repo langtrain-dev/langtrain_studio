@@ -77,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15, windows-2022]
+        os: [ubuntu-22.04, ubuntu-22.04-arm, macos-15, windows-2022, windows-11-arm]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -88,6 +88,23 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: engine
+      # llama.cpp refuses MSVC on Windows ARM ("MSVC on ARM requires
+      # GGML_NATIVE=ON, use clang"), so build it with clang-cl and Ninja there.
+      - name: MSVC environment (Windows ARM)
+        if: runner.os == 'Windows' && runner.arch == 'ARM64'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: arm64
+      - name: Use clang-cl for llama.cpp (Windows ARM)
+        if: runner.os == 'Windows' && runner.arch == 'ARM64'
+        shell: bash
+        run: |
+          echo "CMAKE_GENERATOR=Ninja" >> "$GITHUB_ENV"
+          echo "CC=clang-cl" >> "$GITHUB_ENV"
+          echo "CXX=clang-cl" >> "$GITHUB_ENV"
+          # clang-cl rejects try/throw unless C++ exceptions are on (cl only warns).
+          echo "CXXFLAGS=/EHsc" >> "$GITHUB_ENV"
+          clang-cl --version
       # Engine, native kernels (NEON on arm64, AVX2 on x64), server and UI; no llama.cpp build.
       - run: cargo test --workspace --no-default-features --release
       # Make sure the llama.cpp backend still compiles everywhere.
