@@ -85,7 +85,7 @@
 .datasets-view__upload-zone:hover,
 .datasets-view__upload-zone--active {
     border-color: var(--accent-cyan);
-    background: rgba(34, 211, 238, 0.05);
+    background: color-mix(in srgb, var(--lt-signal) 5%, transparent);
 }
 
 .upload-icon {
@@ -210,7 +210,7 @@
 .purpose-badge {
     display: inline-block;
     padding: 2px var(--space-sm);
-    background: rgba(34, 211, 238, 0.1);
+    background: color-mix(in srgb, var(--lt-signal) 10%, transparent);
     color: var(--accent-cyan);
     border-radius: var(--radius-sm);
     font-size: var(--text-xs);
@@ -344,7 +344,7 @@
 
 .upload-progress__bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    background: var(--lt-signal);
     border-radius: var(--radius-full);
     transition: width var(--transition-normal);
 }
@@ -384,12 +384,12 @@
 }
 
 .button--primary {
-    background: white;
+    background: var(--lt-fg-strong);
     color: black;
 }
 
 .button--primary:hover {
-    background: rgba(255, 255, 255, 0.9);
+    background: color-mix(in srgb, var(--lt-fg-strong) 90%, transparent);
 }
 
 .button--primary:disabled {

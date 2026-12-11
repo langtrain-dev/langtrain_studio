@@ -54,7 +54,7 @@ function GaugeItem({ value, label, valueText, color }: GaugeItemProps) {
                         cy="30"
                         r="26"
                         fill="none"
-                        stroke="rgba(255,255,255,0.1)"
+                        stroke="color-mix(in srgb, var(--lt-fg-strong) 10%, transparent)"
                         strokeWidth="4"
                     />
                     <circle

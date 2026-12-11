@@ -133,8 +133,8 @@
 }
 
 .settings-card--danger {
-    border-color: rgba(239, 68, 68, 0.3);
-    background: rgba(239, 68, 68, 0.05);
+    border-color: color-mix(in srgb, var(--lt-rose) 30%, transparent);
+    background: color-mix(in srgb, var(--lt-rose) 5%, transparent);
 }
 
 .settings-card__header {
@@ -259,7 +259,7 @@
 
 .toggle input:checked+.toggle__slider:before {
     transform: translateX(20px);
-    background-color: white;
+    background-color: var(--lt-fg-strong);
 }
 
 /* Theme Selector */
@@ -311,7 +311,7 @@
 
 .storage-bar__fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+    background: var(--lt-signal);
     border-radius: var(--radius-full);
 }
 
@@ -365,5 +365,5 @@
 }
 
 .button--danger:hover {
-    background: rgba(239, 68, 68, 0.1);
+    background: color-mix(in srgb, var(--lt-rose) 10%, transparent);
 }

@@ -67,7 +67,7 @@ function platformLabel(platform: string) {
 function platformColor(platform: string) {
     if (platform === 'nvidia') return '#76b900'; // NVIDIA green
     if (platform === 'apple_silicon') return '#A2AAAD'; // Apple grey
-    return '#a1a1aa';
+    return 'var(--lt-fg-muted)';
 }
 
 // ── Main Component ───────────────────────────────────────────────────────────
@@ -99,7 +99,7 @@ export const HardwareEstimator: React.FC = () => {
 
     if (loading) {
         return (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#a1a1aa', padding: '24px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--lt-fg-muted)', padding: '24px' }}>
                 <RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} />
                 <span style={{ fontSize: '14px' }}>Detecting local hardware...</span>
             </div>
@@ -111,31 +111,31 @@ export const HardwareEstimator: React.FC = () => {
     const vramGB = hw.vram_gb;
 
     return (
-        <div style={{ backgroundColor: '#111111', border: '1px solid #1f1f1f', borderRadius: '8px', padding: '24px', color: '#E0E0E0', fontFamily: 'system-ui, sans-serif' }}>
+        <div style={{ backgroundColor: 'var(--lt-panel)', border: '1px solid var(--lt-line)', borderRadius: '8px', padding: '24px', color: 'var(--lt-fg)', fontFamily: 'system-ui, sans-serif' }}>
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
                 <div>
                     <h2 style={{ margin: 0, fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <BrainCircuit size={20} style={{ color: '#a855f7' }} />
+                        <BrainCircuit size={20} style={{ color: 'var(--lt-signal)' }} />
                         LLMFit Hardware Estimator
                     </h2>
-                    <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#888888' }}>
+                    <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--lt-fg-muted)' }}>
                         Live hardware analysis — model compatibility based on your actual VRAM.
                     </p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     {offline ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#fbbf24' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--lt-amber)' }}>
                             <WifiOff size={12} /> Offline (estimated)
                         </div>
                     ) : (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#00FF85' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--lt-mint)' }}>
                             <Wifi size={12} /> Live Data
                         </div>
                     )}
                     <button
                         onClick={loadHardware}
-                        style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', padding: '6px 12px', color: '#a1a1aa', cursor: 'pointer', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}
+                        style={{ background: 'color-mix(in srgb, var(--lt-fg-strong) 5%, transparent)', border: '1px solid var(--lt-line)', borderRadius: '6px', padding: '6px 12px', color: 'var(--lt-fg-muted)', cursor: 'pointer', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}
                     >
                         <RefreshCw size={12} /> Refresh
                     </button>
@@ -156,26 +156,26 @@ export const HardwareEstimator: React.FC = () => {
                     label="VRAM"
                     value={hw.has_gpu ? `${vramGB} GB` : 'N/A'}
                     sub={hw.vram_mb > 0 ? `${hw.vram_mb.toLocaleString()} MB` : 'CPU training only'}
-                    color="#00FF85"
+                    color="var(--lt-mint)"
                 />
                 <StatCard
                     icon={<Zap size={16} />}
                     label="Compute (FP16)"
                     value={hw.tflops_fp16 ? `${hw.tflops_fp16} TF` : 'N/A'}
                     sub="TFLOPS"
-                    color="#FFD600"
+                    color="var(--lt-amber)"
                 />
                 <StatCard
                     icon={<Activity size={16} />}
                     label="Bandwidth"
                     value={hw.bandwidth_gbps ? `${hw.bandwidth_gbps} GB/s` : 'N/A'}
                     sub={hw.compute_capability ? `CC ${hw.compute_capability}` : (hw.driver_version || '—')}
-                    color="#00C8FF"
+                    color="var(--lt-sky)"
                 />
             </div>
 
             {/* Compatibility Matrix */}
-            <h3 style={{ fontSize: '12px', marginBottom: '12px', color: '#666', borderBottom: '1px solid #1f1f1f', paddingBottom: '8px', letterSpacing: '1px' }}>
+            <h3 style={{ fontSize: '12px', marginBottom: '12px', color: 'var(--lt-fg-faint)', borderBottom: '1px solid var(--lt-line)', paddingBottom: '8px', letterSpacing: '1px' }}>
                 LOCAL COMPATIBILITY MATRIX — {vramGB} GB VRAM
             </h3>
 
@@ -184,10 +184,10 @@ export const HardwareEstimator: React.FC = () => {
                     const fp16Fits = vramGB >= model.baseVRAM;
                     const q4Fits = vramGB >= model.q4VRAM;
                     return (
-                        <div key={model.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', background: 'rgba(255,255,255,0.02)', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.05)' }}>
+                        <div key={model.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', background: 'color-mix(in srgb, var(--lt-fg-strong) 2%, transparent)', borderRadius: '6px', border: '1px solid var(--lt-line)' }}>
                             <div style={{ width: '200px' }}>
                                 <div style={{ fontSize: '14px', fontWeight: 'bold' }}>{model.name}</div>
-                                <div style={{ fontSize: '11px', color: '#666' }}>{model.parameters}B Params</div>
+                                <div style={{ fontSize: '11px', color: 'var(--lt-fg-faint)' }}>{model.parameters}B Params</div>
                             </div>
 
                             <div style={{ flex: 1, display: 'flex', justifyContent: 'space-around' }}>
@@ -206,12 +206,12 @@ export const HardwareEstimator: React.FC = () => {
 
 function StatCard({ icon, label, value, sub, color }: { icon: React.ReactNode; label: string; value: string; sub: string; color: string }) {
     return (
-        <div style={{ padding: '16px', background: 'rgba(255,255,255,0.03)', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.05)' }}>
+        <div style={{ padding: '16px', background: 'color-mix(in srgb, var(--lt-fg-strong) 3%, transparent)', borderRadius: '8px', border: '1px solid var(--lt-line)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color, fontSize: '12px', marginBottom: '10px' }}>
                 {icon} {label}
             </div>
             <div style={{ fontSize: '18px', fontWeight: 'bold', marginBottom: '4px' }}>{value}</div>
-            <div style={{ fontSize: '11px', color: '#555' }}>{sub}</div>
+            <div style={{ fontSize: '11px', color: 'var(--lt-fg-faint)' }}>{sub}</div>
         </div>
     );
 }
@@ -219,8 +219,8 @@ function StatCard({ icon, label, value, sub, color }: { icon: React.ReactNode; l
 function CompatBadge({ label, fits, vram }: { label: string; fits: boolean; vram: number }) {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', width: '120px' }}>
-            <span style={{ fontSize: '10px', color: '#555' }}>{label}</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: fits ? '#00FF85' : '#FF4C4C', fontSize: '12px', fontWeight: 'bold' }}>
+            <span style={{ fontSize: '10px', color: 'var(--lt-fg-faint)' }}>{label}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: fits ? 'var(--lt-mint)' : 'var(--lt-rose)', fontSize: '12px', fontWeight: 'bold' }}>
                 {fits ? <Check size={14} /> : <X size={14} />}
                 {fits ? `FIT (${vram}g)` : `OOM (${vram}g)`}
             </div>

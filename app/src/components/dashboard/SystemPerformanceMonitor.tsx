@@ -88,15 +88,15 @@ function getMetricStatus(value: number, safeThreshold: number, criticalThreshold
 // ============================================================================
 
 const COLORS = {
-  background: '#000000',
-  panel: '#111111',
-  border: '#1F1F1F',
-  textPrimary: '#E0E0E0',
-  textSecondary: '#888888',
-  safe: '#00FF85',
-  warning: '#FFD600',
-  critical: '#FF4C4C',
-  accent: '#00C8FF'
+  background: 'var(--lt-inset)',
+  panel: 'var(--lt-panel)',
+  border: 'var(--lt-line)',
+  textPrimary: 'var(--lt-fg)',
+  textSecondary: 'var(--lt-fg-muted)',
+  safe: 'var(--lt-mint)',
+  warning: 'var(--lt-amber)',
+  critical: 'var(--lt-rose)',
+  accent: 'var(--lt-sky)'
 };
 
 // ============================================================================

@@ -22,7 +22,7 @@ import {
     BrainCircuit,
     type LucideIcon,
 } from 'lucide-react';
-import { sidebarItems, systemItems, offlineItems } from '../../lib/tokens';
+import { sidebarItems, systemItems, offlineItems } from '../../lib/navigation';
 import { useAuth } from '../../services/auth';
 import './Sidebar.css';
 

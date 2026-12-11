@@ -1,0 +1,33 @@
+name: Sync design
+
+# Langtrain's colours and fonts come from langtrain.dev (design/tokens.json in
+# langtrain_web). When they change there, this opens a pull request here.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node app/scripts/sync-brand.mjs
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c design-sync
+          git commit -am "Sync design from langtrain.dev"
+          git push --force origin design-sync
+          gh pr create --head design-sync --base main --title "Sync design from langtrain.dev" --body "The design tokens changed on langtrain.dev." || gh pr view design-sync

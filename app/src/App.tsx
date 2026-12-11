@@ -22,6 +22,7 @@ import {
   StudioView,
 } from './components/views';
 import { useAuth } from './services/auth';
+import './styles/brand.css';
 import './styles/theme.css';
 
 // Protected Route wrapper

@@ -158,7 +158,7 @@ function APISettings() {
                             background: 'var(--bg-secondary)',
                             border: '1px solid var(--border-color)',
                             color: 'var(--text-primary)',
-                            fontFamily: 'monospace',
+                            fontFamily: 'var(--font-mono)',
                             fontSize: '13px'
                         }}
                     />

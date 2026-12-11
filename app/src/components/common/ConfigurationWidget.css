@@ -168,7 +168,7 @@
     left: 2px;
     width: 16px;
     height: 16px;
-    background: white;
+    background: var(--lt-fg-strong);
     border-radius: 50%;
     transition: transform 0.3s;
 }
@@ -185,7 +185,7 @@
     width: 100%;
     padding: var(--space-sm);
     background: var(--accent-blue);
-    color: white;
+    color: var(--lt-signal-ink);
     border: none;
     border-radius: var(--radius-md);
     font-weight: 500;
