@@ -16,8 +16,7 @@ import {
     BrainCircuit
 } from 'lucide-react';
 import { api, FineTuneJob } from '../../services/api';
-import { ConfigurationWidget, defaultConfig, TrainingConfig } from '../common/ConfigurationWidget';
-import SystemPerformanceMonitor from '../dashboard/SystemPerformanceMonitor';
+import { openUrl } from '@tauri-apps/plugin-opener';
 import { HardwareEstimator } from '../dashboard/HardwareEstimator';
 import './TrainingView.css';
 
@@ -96,11 +95,10 @@ function JobRow({ job, onCancel, isSelected, onSelect }: JobRowProps) {
 interface MetricTileProps {
     label: string;
     value: string;
-    trend?: string;
     icon: React.ReactNode;
 }
 
-function MetricTile({ label, value, trend, icon }: MetricTileProps) {
+function MetricTile({ label, value, icon }: MetricTileProps) {
     return (
         <div className="metric-tile">
             <div className="metric-tile__icon">{icon}</div>
@@ -108,7 +106,6 @@ function MetricTile({ label, value, trend, icon }: MetricTileProps) {
                 <span className="metric-tile__value">{value}</span>
                 <span className="metric-tile__label">{label}</span>
             </div>
-            {trend && <span className="metric-tile__trend">{trend}</span>}
         </div>
     );
 }
@@ -118,9 +115,7 @@ export function TrainingView() {
     const [isLoading, setIsLoading] = useState(true);
     const [selectedJob, setSelectedJob] = useState<FineTuneJob | null>(null);
 
-    const [activeTab, setActiveTab] = useState<'metrics' | 'logs' | 'estimator'>('estimator');
-    const [showConfig, setShowConfig] = useState(false);
-    const [newJobConfig, setNewJobConfig] = useState<TrainingConfig>(defaultConfig);
+    const [activeTab, setActiveTab] = useState<'logs' | 'estimator'>('estimator');
 
     useEffect(() => {
         loadJobs();
@@ -152,12 +147,9 @@ export function TrainingView() {
         }
     }
 
-    async function handleStartJob() {
-        console.log("Starting job with config:", newJobConfig);
-        // Here we would call api.createJob(newJobConfig)
-        setShowConfig(false);
-        // Simulate job creation
-        setTimeout(loadJobs, 1000);
+    // Runs are set up in the web app; they appear here once they start.
+    function handleNewJob() {
+        openUrl('https://app.langtrain.dev/home/train').catch(err => console.error('Failed to open the web app:', err));
     }
 
     const runningJobs = jobs.filter(j => ['running', 'in_progress'].includes(j.status.toLowerCase()));
@@ -168,9 +160,9 @@ export function TrainingView() {
             {/* Left Panel - Job List */}
             <div className="training-view__sidebar">
                 <div className="sidebar-header">
-                    <h2>Training Jobs</h2>
+                    <h2>Tuning jobs</h2>
                     <div style={{ display: 'flex', gap: '8px' }}>
-                        <button className="icon-button" onClick={() => setShowConfig(true)} title="New Job">
+                        <button className="icon-button" onClick={handleNewJob} title="New job (opens the web app)" aria-label="New job (opens the web app)">
                             <span style={{ fontSize: '18px', fontWeight: 'bold' }}>+</span>
                         </button>
                         <button className="icon-button" onClick={loadJobs}>
@@ -194,7 +186,7 @@ export function TrainingView() {
                     {isLoading ? (
                         <div className="job-list__loading">Loading...</div>
                     ) : jobs.length === 0 ? (
-                        <div className="job-list__empty">No training jobs</div>
+                        <div className="job-list__empty">No training jobs yet</div>
                     ) : (
                         jobs.map(job => (
                             <JobRow
@@ -247,15 +239,13 @@ export function TrainingView() {
                         {/* Metrics Grid */}
                         <div className="metrics-grid">
                             <MetricTile
-                                label="Training Loss"
+                                label="Training loss"
                                 value={(selectedJob.metrics?.trainingLoss as number)?.toFixed(3) || '-'}
-                                trend={selectedJob.metrics?.trainingLoss ? "-12%" : undefined}
                                 icon={<TrendingDown size={16} />}
                             />
                             <MetricTile
-                                label="Validation Loss"
+                                label="Validation loss"
                                 value={(selectedJob.metrics?.validationLoss as number)?.toFixed(3) || '-'}
-                                trend={selectedJob.metrics?.validationLoss ? "-5%" : undefined}
                                 icon={<TrendingDown size={16} />}
                             />
                             <MetricTile
@@ -264,7 +254,7 @@ export function TrainingView() {
                                 icon={<Activity size={16} />}
                             />
                             <MetricTile
-                                label="GPU Utilization"
+                                label="GPU use"
                                 value={(selectedJob.metrics?.gpuUtilization as string) || '-'}
                                 icon={<Cpu size={16} />}
                             />
@@ -277,14 +267,7 @@ export function TrainingView() {
                                 onClick={() => setActiveTab('estimator')}
                             >
                                 <BrainCircuit size={14} />
-                                Hardware Estimator
-                            </button>
-                            <button
-                                className={`tab-button ${activeTab === 'metrics' ? 'tab-button--active' : ''}`}
-                                onClick={() => setActiveTab('metrics')}
-                            >
-                                <Activity size={14} />
-                                Metrics
+                                Will it fit?
                             </button>
                             <button
                                 className={`tab-button ${activeTab === 'logs' ? 'tab-button--active' : ''}`}
@@ -299,14 +282,10 @@ export function TrainingView() {
                         <div className="detail-content" style={{ padding: activeTab === 'estimator' ? '16px' : undefined }}>
                             {activeTab === 'estimator' ? (
                                 <HardwareEstimator />
-                            ) : activeTab === 'metrics' ? (
-                                <div className="metrics-chart" style={{ padding: '0', display: 'flex', flexDirection: 'column' }}>
-                                    <SystemPerformanceMonitor />
-                                </div>
                             ) : (
                                 <div className="logs-container">
                                     <pre className="logs-output">
-                                        {(selectedJob.metrics?.logs as string) || 'No logs available yet...'}
+                                        {(selectedJob.metrics?.logs as string) || 'No logs yet'}
                                     </pre>
                                 </div>
                             )}
@@ -316,24 +295,11 @@ export function TrainingView() {
                     <div className="no-selection">
                         <Activity size={48} />
                         <h3>No job selected</h3>
-                        <p>Select a training job from the list to view details</p>
+                        <p>Choose a job on the left to see how it is going</p>
                     </div>
                 )}
             </div>
 
-            {/* Modal Overlay */}
-            {showConfig && (
-                <div className="modal-overlay">
-                    <div className="modal-content">
-                        <button className="modal-close" onClick={() => setShowConfig(false)}>×</button>
-                        <ConfigurationWidget
-                            config={newJobConfig}
-                            setConfig={setNewJobConfig}
-                            onConfirm={handleStartJob}
-                        />
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
