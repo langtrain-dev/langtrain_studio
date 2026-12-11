@@ -85,7 +85,7 @@ export function Sidebar() {
                     />
                     <div className="sidebar__logo-text">
                         <span className="sidebar__logo-title">Langtrain</span>
-                        <span className="sidebar__logo-subtitle">STUDIO</span>
+                        <span className="sidebar__logo-subtitle">Studio</span>
                     </div>
                 </div>
             </div>
@@ -101,7 +101,7 @@ export function Sidebar() {
                 <div className="sidebar__divider" />
 
                 <div className="sidebar__section">
-                    <span className="sidebar__section-title">SYSTEM</span>
+                    <span className="sidebar__section-title">System</span>
                     {systemItems.map((item) => (
                         <SidebarItem key={item.id} {...item} />
                     ))}
@@ -110,7 +110,7 @@ export function Sidebar() {
                 <div className="sidebar__divider" />
 
                 <div className="sidebar__section">
-                    <span className="sidebar__section-title">OFFLINE</span>
+                    <span className="sidebar__section-title">On this computer</span>
                     {offlineItems.map((item) => (
                         <SidebarItem key={item.id} {...item} />
                     ))}
@@ -124,7 +124,7 @@ export function Sidebar() {
                         <Users size={14} />
                     </div>
                     <div className="sidebar__user-info">
-                        <span className="sidebar__user-name">Pro Workspace</span>
+                        <span className="sidebar__user-name">{user?.name || 'Signed in'}</span>
                         <span className="sidebar__user-email">
                             {user?.email || 'Guest'}
                         </span>

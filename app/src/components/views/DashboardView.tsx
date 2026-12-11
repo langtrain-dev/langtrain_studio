@@ -258,19 +258,19 @@ export function DashboardView() {
                 {/* Metrics Row */}
                 <div className="dashboard__metrics">
                     <MetricCard
-                        title="TRAINING LOSS"
+                        title="Training loss"
                         value={trainingLoss > 0 ? trainingLoss.toFixed(3) : '-'}
                         changeLabel={activeJob ? `Epoch ${(activeJob.metrics?.epoch as string) || '?'}` : 'No active job'}
                         isPositive={true}
                     />
                     <MetricCard
-                        title="VALIDATION LOSS"
+                        title="Validation loss"
                         value={validationLoss > 0 ? validationLoss.toFixed(3) : '-'}
-                        changeLabel={validationLoss > 0 ? `Best: ${(validationLoss * 0.9).toFixed(3)}` : 'N/A'}
+                        changeLabel={validationLoss > 0 ? 'Latest' : 'No active job'}
                         isPositive={true}
                     />
                     <MetricCard
-                        title="ACTIVE JOBS"
+                        title="Active jobs"
                         value={jobStats.running.toString()}
                         change={jobStats.completed > 0 ? `${jobStats.completed} completed` : undefined}
                         changeLabel={`${jobStats.failed} failed`}
@@ -316,7 +316,7 @@ export function DashboardView() {
                             </div>
                         ) : (
                             <div className="usage-summary usage-summary--empty">
-                                <span>Usage data not available. Please log in.</span>
+                                <span>No usage to show yet.</span>
                             </div>
                         )}
                     </div>
@@ -330,19 +330,19 @@ export function DashboardView() {
                         <div className="hardware-card__grid">
                             <GaugeItem
                                 value={jobStats.running / Math.max(1, jobStats.running + jobStats.completed + jobStats.failed)}
-                                label="RUNNING"
+                                label="Running"
                                 valueText={jobStats.running.toString()}
                                 color="var(--accent-cyan)"
                             />
                             <GaugeItem
                                 value={jobStats.completed / Math.max(1, jobStats.running + jobStats.completed + jobStats.failed)}
-                                label="COMPLETED"
+                                label="Completed"
                                 valueText={jobStats.completed.toString()}
                                 color="var(--accent-green)"
                             />
                             <GaugeItem
                                 value={jobStats.failed / Math.max(1, jobStats.running + jobStats.completed + jobStats.failed)}
-                                label="FAILED"
+                                label="Failed"
                                 valueText={jobStats.failed.toString()}
                                 color="var(--accent-red)"
                             />

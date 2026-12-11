@@ -198,10 +198,6 @@ export function ProjectsView() {
                     <h1 className="projects-view__title">Projects</h1>
                     <p className="projects-view__subtitle">Manage your fine-tuning projects</p>
                 </div>
-                <button className="button button--primary">
-                    <Plus size={16} />
-                    New Project
-                </button>
             </div>
 
             {/* Stats */}
@@ -243,7 +239,7 @@ export function ProjectsView() {
                     <div className="projects-view__empty">
                         <FolderOpen size={48} className="empty-icon" />
                         <h3>No projects found</h3>
-                        <p>Create your first fine-tuning project to get started</p>
+                        <p>Start one in the web app and it will show up here</p>
                         <button className="button button--primary">
                             <Plus size={16} />
                             Create Project

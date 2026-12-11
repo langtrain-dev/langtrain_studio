@@ -6,7 +6,6 @@
 import { useState, useEffect } from 'react';
 import {
     Sparkles,
-    Scissors,
     BarChart3,
     Database,
     RefreshCw,
@@ -78,9 +77,9 @@ function LossHistogram({ profiles, minThreshold, maxThreshold }: {
                 })}
             </div>
             <div className="histogram-legend">
-                <span className="legend-item legend-item--trivial">Trivial</span>
-                <span className="legend-item legend-item--optimal">Optimal</span>
-                <span className="legend-item legend-item--noise">Noise</span>
+                <span className="legend-item legend-item--trivial">Too easy</span>
+                <span className="legend-item legend-item--optimal">Good</span>
+                <span className="legend-item legend-item--noise">Too messy</span>
             </div>
         </div>
     );
@@ -108,7 +107,6 @@ export function CurationView() {
     const [selectedFile, setSelectedFile] = useState<string | null>(null);
     const [profile, setProfile] = useState<DatasetProfile | null>(null);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
-    const [isPruning, setIsPruning] = useState(false);
     const [availableDatasets, setAvailableDatasets] = useState<{ id: string; name: string }[]>([]);
 
     // Load available datasets
@@ -140,18 +138,6 @@ export function CurationView() {
         }
     }
 
-    async function handlePrune() {
-        if (!profile) return;
-
-        setIsPruning(true);
-        await new Promise(r => setTimeout(r, 1500));
-
-        // In real implementation, call backend API
-        console.log(`Pruning with thresholds [${minLoss}, ${maxLoss}]`);
-
-        setIsPruning(false);
-    }
-
     // Calculate how many rows would be kept with current thresholds
     const keptCount = profile
         ? profile.profiles.filter(p => p.loss >= minLoss && p.loss <= maxLoss).length
@@ -165,10 +151,10 @@ export function CurationView() {
                 <div className="curation-view__title-section">
                     <h1 className="curation-view__title">
                         <Sparkles size={24} />
-                        Data Curation
+                        Check data
                     </h1>
                     <p className="curation-view__subtitle">
-                        Intelligently prune your training data for optimal results
+                        Find examples that are too easy or too messy before you train
                     </p>
                 </div>
             </div>
@@ -182,7 +168,7 @@ export function CurationView() {
                     onChange={(e) => setSelectedFile(e.target.value)}
                     className="curation-select"
                 >
-                    <option value="">-- Choose Dataset --</option>
+                    <option value="">Choose a dataset</option>
                     {availableDatasets.map((ds) => (
                         <option key={ds.id} value={ds.id}>{ds.name}</option>
                     ))}
@@ -193,7 +179,7 @@ export function CurationView() {
                     disabled={!selectedFile || isAnalyzing}
                 >
                     {isAnalyzing ? <Loader size={16} className="spin" /> : <BarChart3 size={16} />}
-                    {isAnalyzing ? 'Analyzing...' : 'Run Scout Pass'}
+                    {isAnalyzing ? 'Analyzing...' : 'Check dataset'}
                 </button>
             </div>
 
@@ -203,23 +189,23 @@ export function CurationView() {
                     {/* Stats Grid */}
                     <div className="curation-view__stats">
                         <StatCard
-                            label="Total Rows"
+                            label="Examples"
                             value={profile.total_rows}
                             icon={<Database size={20} />}
                         />
                         <StatCard
-                            label="Mean Loss"
+                            label="Average loss"
                             value={profile.stats.mean_loss.toFixed(2)}
                             icon={<BarChart3 size={20} />}
                         />
                         <StatCard
-                            label="Optimal (Keep)"
+                            label="Worth keeping"
                             value={profile.stats.medium_count}
                             icon={<CheckCircle size={20} />}
                             variant="success"
                         />
                         <StatCard
-                            label="Noise (Skip)"
+                            label="Worth skipping"
                             value={profile.stats.noise_count + profile.stats.trivial_count}
                             icon={<AlertTriangle size={20} />}
                             variant="warning"
@@ -228,7 +214,7 @@ export function CurationView() {
 
                     {/* Histogram */}
                     <div className="curation-view__chart-section">
-                        <h3>Loss Distribution</h3>
+                        <h3>How hard each example is</h3>
                         <LossHistogram
                             profiles={profile.profiles}
                             minThreshold={minLoss}
@@ -238,10 +224,10 @@ export function CurationView() {
 
                     {/* Threshold Controls */}
                     <div className="curation-view__controls">
-                        <h3>Pruning Thresholds</h3>
+                        <h3>Which examples to keep</h3>
                         <div className="threshold-controls">
                             <div className="threshold-slider">
-                                <label>Min Loss (skip trivial)</label>
+                                <label>Skip if too easy</label>
                                 <input
                                     type="range"
                                     min="0"
@@ -253,7 +239,7 @@ export function CurationView() {
                                 <span>{minLoss.toFixed(1)}</span>
                             </div>
                             <div className="threshold-slider">
-                                <label>Max Loss (skip noise)</label>
+                                <label>Skip if too messy</label>
                                 <input
                                     type="range"
                                     min="3"
@@ -268,7 +254,7 @@ export function CurationView() {
 
                         <div className="pruning-preview">
                             <span className="pruning-preview__text">
-                                Keeping <strong>{keptCount}</strong> of {profile.total_rows} rows ({keepPercentage}%)
+                                These settings keep <strong>{keptCount}</strong> of {profile.total_rows} rows ({keepPercentage}%)
                             </span>
                         </div>
                     </div>
@@ -280,15 +266,7 @@ export function CurationView() {
                             onClick={handleAnalyze}
                         >
                             <RefreshCw size={16} />
-                            Re-analyze
-                        </button>
-                        <button
-                            className="button button--primary"
-                            onClick={handlePrune}
-                            disabled={isPruning}
-                        >
-                            {isPruning ? <Loader size={16} className="spin" /> : <Scissors size={16} />}
-                            {isPruning ? 'Pruning...' : 'Export Curated Dataset'}
+                            Check again
                         </button>
                     </div>
                 </>

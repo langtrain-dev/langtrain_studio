@@ -2,7 +2,7 @@
  * HardwareEstimator
  * 
  * Fetches real hardware specs from the /hardware/detect backend endpoint.
- * Falls back to mock profiles when the API is unreachable (offline mode).
+ * Says so when it cannot detect the hardware; it never guesses.
  */
 
 import { useState, useEffect } from 'react';
@@ -19,43 +19,6 @@ const MODELS = [
     { name: 'Mistral 7B',   parameters: 7,  baseVRAM: 14,  q4VRAM: 5  },
     { name: 'Qwen 2 72B',   parameters: 72, baseVRAM: 144, q4VRAM: 42 },
 ];
-
-// Offline fallback profiles keyed by platform
-const FALLBACK_PROFILES: Record<string, HardwareInfo> = {
-    nvidia: {
-        gpu_name: 'NVIDIA RTX 4090',
-        vram_mb: 24576,
-        vram_gb: 24,
-        tflops_fp16: 82.6,
-        bandwidth_gbps: 1008,
-        compute_capability: '8.9',
-        driver_version: null,
-        platform: 'nvidia',
-        has_gpu: true,
-    },
-    apple_silicon: {
-        gpu_name: 'Apple M3 Max',
-        vram_mb: 131072,
-        vram_gb: 128,
-        tflops_fp16: 40.5,
-        bandwidth_gbps: 400,
-        compute_capability: null,
-        driver_version: null,
-        platform: 'apple_silicon',
-        has_gpu: true,
-    },
-    cpu: {
-        gpu_name: 'CPU Only',
-        vram_mb: 0,
-        vram_gb: 0,
-        tflops_fp16: null,
-        bandwidth_gbps: null,
-        compute_capability: null,
-        driver_version: null,
-        platform: 'cpu',
-        has_gpu: false,
-    },
-};
 
 // Platform display helpers
 function platformLabel(platform: string) {
@@ -84,12 +47,8 @@ export const HardwareEstimator: React.FC = () => {
             const data = await detectHardware();
             setHw(data);
         } catch {
-            // API unreachable — use offline fallback
+            setHw(null);
             setOffline(true);
-            // Try to guess platform from user agent
-            const ua = navigator.userAgent.toLowerCase();
-            const platform = ua.includes('mac') ? 'apple_silicon' : 'nvidia';
-            setHw(FALLBACK_PROFILES[platform]);
         } finally {
             setLoading(false);
         }
@@ -101,12 +60,19 @@ export const HardwareEstimator: React.FC = () => {
         return (
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--lt-fg-muted)', padding: '24px' }}>
                 <RefreshCw size={16} style={{ animation: 'spin 1s linear infinite' }} />
-                <span style={{ fontSize: '14px' }}>Detecting local hardware...</span>
+                <span style={{ fontSize: '14px' }}>Checking your hardware...</span>
             </div>
         );
     }
 
-    if (!hw) return null;
+    if (!hw) {
+        return (
+            <p style={{ margin: 0, padding: '24px', fontSize: '14px', color: 'var(--lt-fg-muted)' }}>
+                {offline ? "Studio couldn't read this computer's hardware. Check your connection and try again." : 'No hardware found.'}{' '}
+                <button className="button button--secondary" onClick={loadHardware}>Try again</button>
+            </p>
+        );
+    }
 
     const vramGB = hw.vram_gb;
 
@@ -117,10 +83,10 @@ export const HardwareEstimator: React.FC = () => {
                 <div>
                     <h2 style={{ margin: 0, fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <BrainCircuit size={20} style={{ color: 'var(--lt-signal)' }} />
-                        LLMFit Hardware Estimator
+                        Which models fit this computer
                     </h2>
                     <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--lt-fg-muted)' }}>
-                        Live hardware analysis — model compatibility based on your actual VRAM.
+                        Based on the GPU memory Studio found.
                     </p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
