@@ -281,7 +281,7 @@
     gap: var(--space-sm);
     margin-top: var(--space-md);
     padding: var(--space-sm);
-    background: rgba(239, 68, 68, 0.1);
+    background: color-mix(in srgb, var(--lt-rose) 10%, transparent);
     border-radius: var(--radius-sm);
     color: var(--accent-red);
     font-size: var(--text-xs);

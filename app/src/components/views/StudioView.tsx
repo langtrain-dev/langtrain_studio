@@ -36,7 +36,7 @@ function FileTree({ workingDir, onOpen }: { workingDir: string; onOpen: () => vo
       </div>
       <div className="studio-file-list">
         {files.length === 0 ? (
-          <div style={{ padding: '20px 14px', fontSize: 11, color: '#444', textAlign: 'center' }}>
+          <div style={{ padding: '20px 14px', fontSize: 11, color: 'var(--lt-fg-faint)', textAlign: 'center' }}>
             {workingDir ? 'Empty folder' : 'Open a folder to start'}
           </div>
         ) : (
@@ -142,9 +142,9 @@ function CloudModelsModal({
         </div>
         <div className="studio-modal-body">
           {loading ? (
-            <div style={{ padding: 20, textAlign: 'center', color: '#555' }}>Loading…</div>
+            <div style={{ padding: 20, textAlign: 'center', color: 'var(--lt-fg-faint)' }}>Loading…</div>
           ) : models.length === 0 ? (
-            <div style={{ padding: 20, textAlign: 'center', color: '#555' }}>No GGUF models found. Fine-tune a model on Langtrain first.</div>
+            <div style={{ padding: 20, textAlign: 'center', color: 'var(--lt-fg-faint)' }}>No GGUF models found. Fine-tune a model on Langtrain first.</div>
           ) : (
             models.map((m) => {
               const p = progress[m.id];
@@ -160,7 +160,7 @@ function CloudModelsModal({
                         <div className="studio-progress-fill" style={{ width: `${p.percent}%` }} />
                       </div>
                     )}
-                    {p?.done && <div style={{ fontSize: 10, color: '#c8f135', marginTop: 4 }}>Downloaded ✓</div>}
+                    {p?.done && <div style={{ fontSize: 10, color: 'var(--lt-signal)', marginTop: 4 }}>Downloaded ✓</div>}
                   </div>
                   <button
                     className="studio-download-btn"

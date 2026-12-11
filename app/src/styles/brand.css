@@ -1,0 +1,73 @@
+/* Langtrain design tokens. Generated from design/tokens.json by `pnpm tokens`. Do not edit. */
+
+:root {
+  --lt-bg: #080909;
+  --lt-inset: #050606;
+  --lt-panel: #1b1f1e;
+  --lt-raised: #292d2d;
+  --lt-selected: #383d3c;
+  --lt-line: #444a48;
+  --lt-line-strong: #5f6463;
+  --lt-fg: #e2e3e3;
+  --lt-fg-strong: #f7f7f7;
+  --lt-fg-muted: #bec0c0;
+  --lt-fg-faint: #a7aaa9;
+  --lt-fg-dim: #a1a5a4;
+  --lt-signal-300: #ffb98a;
+  --lt-signal: #ff8a3d;
+  --lt-signal-700: #c9611b;
+  --lt-signal-ink: #050606;
+  --lt-mint-300: #bff3e0;
+  --lt-mint: #8fe3c8;
+  --lt-mint-700: #3b9a7c;
+  --lt-sky-300: #c6e1fa;
+  --lt-sky: #86bdf0;
+  --lt-sky-700: #3576b4;
+  --lt-amber-300: #ffe1a6;
+  --lt-amber: #f6bd4a;
+  --lt-amber-700: #b27d12;
+  --lt-rose-300: #fbb2b5;
+  --lt-rose: #f87478;
+  --lt-rose-700: #b3282e;
+  --lt-violet: #bcb0ff;
+  --lt-run: var(--lt-mint);
+  --lt-warn: var(--lt-amber);
+  --lt-fail: var(--lt-rose);
+  --lt-info: var(--lt-sky);
+  --lt-font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --lt-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --lt-radius-sm: 4px;
+  --lt-radius-md: 8px;
+  --lt-radius-lg: 12px;
+  --lt-radius-xl: 16px;
+  --lt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.light,
+:root[data-theme="light"] {
+  --lt-bg: #f4f5f4;
+  --lt-inset: #eaeceb;
+  --lt-panel: #ffffff;
+  --lt-raised: #f9faf9;
+  --lt-selected: #e6e9e8;
+  --lt-line: #d4d8d6;
+  --lt-line-strong: #9ba2a0;
+  --lt-fg: #1b1e1d;
+  --lt-fg-strong: #0a0b0b;
+  --lt-fg-muted: #3a403e;
+  --lt-fg-faint: #4a504e;
+  --lt-fg-dim: #6b7270;
+  --lt-mint-300: #8fe3c8;
+  --lt-mint: #1c7056;
+  --lt-mint-700: #145441;
+  --lt-sky-300: #86bdf0;
+  --lt-sky: #2b67a3;
+  --lt-sky-700: #1f4c79;
+  --lt-amber-300: #f6bd4a;
+  --lt-amber: #8a5e0a;
+  --lt-amber-700: #6b4807;
+  --lt-rose-300: #f87478;
+  --lt-rose: #b3282e;
+  --lt-rose-700: #8a1d22;
+  --lt-violet: #5f4fd0;
+}

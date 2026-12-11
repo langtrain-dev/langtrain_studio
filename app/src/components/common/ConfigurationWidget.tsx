@@ -67,7 +67,7 @@ export function ConfigurationWidget({ config, setConfig, onConfirm }: Configurat
                     {(config.mode === 'local' || config.mode === 'hybrid') && (
                         <div style={{
                             padding: '12px',
-                            backgroundColor: 'rgba(255,255,255,0.03)',
+                            backgroundColor: 'color-mix(in srgb, var(--lt-fg-strong) 3%, transparent)',
                             border: config.mode === 'hybrid' ? '1px dashed var(--accent-purple)' : '1px solid var(--border-color)',
                             borderRadius: '8px',
                             display: 'flex',
@@ -78,7 +78,7 @@ export function ConfigurationWidget({ config, setConfig, onConfirm }: Configurat
                             <img 
                                 src="/assets/hardware/nvidia-consumer.jpg" 
                                 alt="Detected Local Hardware" 
-                                style={{ width: '64px', height: '64px', objectFit: 'cover', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.1)' }} 
+                                style={{ width: '64px', height: '64px', objectFit: 'cover', borderRadius: '6px', border: '1px solid var(--lt-line)' }} 
                             />
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                                 <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>NVIDIA RTX 4090 Detected</div>
@@ -89,7 +89,7 @@ export function ConfigurationWidget({ config, setConfig, onConfirm }: Configurat
                     )}
                     
                     {config.mode === 'hybrid' && (
-                        <div style={{ padding: '12px', backgroundColor: 'rgba(168, 85, 247, 0.05)', border: '1px solid rgba(168, 85, 247, 0.2)', borderRadius: '8px', marginBottom: '16px' }}>
+                        <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--lt-signal) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--lt-signal) 20%, transparent)', borderRadius: '8px', marginBottom: '16px' }}>
                             <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent-purple)', marginBottom: '8px' }}>🚀 HYBRID ARCHITECTURE TARGET</div>
                             <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                                 Base model weights will be federated on Cloud GPUs.

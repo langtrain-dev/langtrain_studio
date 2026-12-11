@@ -104,20 +104,20 @@ export function ServingView() {
     }
 
     return (
-        <div style={{ backgroundColor: '#09090b', minHeight: '100%', color: '#fff', fontFamily: 'system-ui, sans-serif', overflow: 'auto' }}>
+        <div style={{ backgroundColor: 'var(--lt-inset)', minHeight: '100%', color: 'var(--lt-fg-strong)', overflow: 'auto' }}>
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '32px 32px 0' }}>
                 <div>
                     <h1 style={{ fontSize: '28px', fontWeight: 700, margin: '0 0 6px 0', display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <Server size={28} style={{ color: '#fbbf24' }} />
+                        <Server size={28} style={{ color: 'var(--lt-amber)' }} />
                         Serving Engine (vLLM)
                     </h1>
-                    <p style={{ color: '#a1a1aa', margin: 0, fontSize: '14px' }}>
+                    <p style={{ color: 'var(--lt-fg-muted)', margin: 0, fontSize: '14px' }}>
                         PageAttention-based high-throughput inference — OpenAI-compatible API
                     </p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <code style={{ color: '#00FF85', fontSize: '13px', padding: '6px 12px', background: 'rgba(0,255,133,0.05)', border: '1px solid rgba(0,255,133,0.15)', borderRadius: '6px' }}>
+                    <code style={{ color: 'var(--lt-mint)', fontSize: '13px', padding: '6px 12px', background: 'color-mix(in srgb, var(--lt-mint) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--lt-mint) 15%, transparent)', borderRadius: '6px' }}>
                         http://127.0.0.1:8000
                     </code>
                     <button
@@ -125,9 +125,9 @@ export function ServingView() {
                         disabled={engineState === 'starting'}
                         style={{
                             display: 'flex', alignItems: 'center', gap: '8px',
-                            background: engineState === 'running' ? 'transparent' : '#fff',
-                            color: engineState === 'running' ? '#ef4444' : '#000',
-                            border: engineState === 'running' ? '1px solid #ef4444' : 'none',
+                            background: engineState === 'running' ? 'transparent' : 'var(--lt-signal)',
+                            color: engineState === 'running' ? 'var(--lt-rose)' : 'var(--lt-signal-ink)',
+                            border: engineState === 'running' ? '1px solid var(--lt-rose)' : 'none',
                             padding: '8px 20px', borderRadius: '6px', fontWeight: 600, cursor: engineState === 'starting' ? 'not-allowed' : 'pointer',
                             opacity: engineState === 'starting' ? 0.6 : 1
                         }}
@@ -141,11 +141,11 @@ export function ServingView() {
 
             {/* Live Metrics Bar */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', padding: '24px 32px' }}>
-                <MetricCard title="GENERATION THROUGHPUT" icon={<Activity size={14} />} color="#00C8FF"
+                <MetricCard title="GENERATION THROUGHPUT" icon={<Activity size={14} />} color="var(--lt-sky)"
                     value={`${throughput.toFixed(1)}`} unit="tok/s" />
-                <MetricCardBar title="KV CACHE UTILIZATION" icon={<Database size={14} />} color="#f43f5e"
+                <MetricCardBar title="KV CACHE UTILIZATION" icon={<Database size={14} />} color="var(--lt-rose)"
                     value={kvUtilization} />
-                <MetricCard title="ACTIVE REQUESTS" icon={<Radio size={14} />} color="#10b981"
+                <MetricCard title="ACTIVE REQUESTS" icon={<Radio size={14} />} color="var(--lt-mint)"
                     value={`${activeRequests}`} unit="concurrent" />
             </div>
 
@@ -156,12 +156,12 @@ export function ServingView() {
                     {/* Model Info */}
                     <Panel title="ACTIVE MODEL">
                         <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '20px' }}>
-                            <div style={{ background: '#27272a', padding: '12px', borderRadius: '8px' }}>
-                                <Database size={24} color="#a1a1aa" />
+                            <div style={{ background: 'var(--lt-raised)', padding: '12px', borderRadius: '8px' }}>
+                                <Database size={24} color="var(--lt-fg-muted)" />
                             </div>
                             <div>
-                                <div style={{ fontSize: '16px', fontWeight: 700, fontFamily: 'monospace' }}>mixtral:8x7b-instruct</div>
-                                <div style={{ fontSize: '12px', color: '#a1a1aa', marginTop: '2px' }}>GGUF • 5-bit INT • 32.2 GB</div>
+                                <div style={{ fontSize: '16px', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>mixtral:8x7b-instruct</div>
+                                <div style={{ fontSize: '12px', color: 'var(--lt-fg-muted)', marginTop: '2px' }}>GGUF • 5-bit INT • 32.2 GB</div>
                             </div>
                         </div>
                         <TelRow icon={<Cpu size={12} />} label="Batch Limit" value={engineState === 'running' ? '256' : '0'} />
@@ -172,12 +172,12 @@ export function ServingView() {
                     {/* OpenAI-compatible API curl */}
                     <Panel title="API ENDPOINT (OpenAI-compatible)">
                         <div style={{ position: 'relative' }}>
-                            <pre style={{ background: '#000', padding: '12px', borderRadius: '6px', fontSize: '11px', color: '#a1a1aa', border: '1px solid #222', overflow: 'auto', margin: 0, lineHeight: 1.6 }}>
+                            <pre style={{ background: 'var(--lt-inset)', padding: '12px', borderRadius: '6px', fontSize: '11px', color: 'var(--lt-fg-muted)', border: '1px solid var(--lt-line)', overflow: 'auto', margin: 0, lineHeight: 1.6 }}>
                                 {apiSnippet}
                             </pre>
                             <button
                                 onClick={copyApiSnippet}
-                                style={{ position: 'absolute', top: '8px', right: '8px', background: copied ? 'rgba(0,255,133,0.1)' : 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', padding: '4px 8px', cursor: 'pointer', color: copied ? '#00FF85' : '#a1a1aa', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px' }}
+                                style={{ position: 'absolute', top: '8px', right: '8px', background: copied ? 'color-mix(in srgb, var(--lt-mint) 10%, transparent)' : 'color-mix(in srgb, var(--lt-fg-strong) 5%, transparent)', border: '1px solid var(--lt-line)', borderRadius: '4px', padding: '4px 8px', cursor: 'pointer', color: copied ? 'var(--lt-mint)' : 'var(--lt-fg-muted)', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px' }}
                             >
                                 {copied ? <><CheckIcon size={12} /> Copied</> : <><Copy size={12} /> Copy</>}
                             </button>
@@ -189,12 +189,12 @@ export function ServingView() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     {/* Terminal Logs */}
                     <Panel title="ENGINE LOGS" style={{ flex: '0 0 auto' }}>
-                        <div style={{ height: '200px', overflowY: 'auto', fontFamily: 'monospace', fontSize: '12px', lineHeight: 1.6 }}>
+                        <div style={{ height: '200px', overflowY: 'auto', fontFamily: 'var(--font-mono)', fontSize: '12px', lineHeight: 1.6 }}>
                             {logs.length === 0
-                                ? <span style={{ color: '#3f3f46', fontStyle: 'italic' }}>Engine stopped.</span>
+                                ? <span style={{ color: 'var(--lt-fg-faint)', fontStyle: 'italic' }}>Engine stopped.</span>
                                 : logs.map((log, i) => (
-                                    <div key={i} style={{ color: log.includes('DEBUG') ? '#52525b' : log.includes('WARN') ? '#fbbf24' : '#e4e4e7' }}>
-                                        <span style={{ color: '#3f3f46', marginRight: '8px' }}>{String(i + 1).padStart(3, '0')}</span>
+                                    <div key={i} style={{ color: log.includes('DEBUG') ? 'var(--lt-fg-faint)' : log.includes('WARN') ? 'var(--lt-amber)' : 'var(--lt-fg)' }}>
+                                        <span style={{ color: 'var(--lt-fg-faint)', marginRight: '8px' }}>{String(i + 1).padStart(3, '0')}</span>
                                         {log}
                                     </div>
                                 ))
@@ -206,7 +206,7 @@ export function ServingView() {
                     {/* Inference Playground */}
                     <Panel title="INFERENCE PLAYGROUND" style={{ flex: 1 }}>
                         {!engineState.includes('running') ? (
-                            <div style={{ color: '#52525b', fontSize: '13px', padding: '16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div style={{ color: 'var(--lt-fg-faint)', fontSize: '13px', padding: '16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 <Server size={14} /> Start the engine to use the playground
                             </div>
                         ) : (
@@ -214,7 +214,7 @@ export function ServingView() {
                                 {/* Messages */}
                                 <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '12px' }}>
                                     {playgroundMessages.length === 0 && (
-                                        <div style={{ color: '#52525b', fontSize: '13px', fontStyle: 'italic' }}>
+                                        <div style={{ color: 'var(--lt-fg-faint)', fontSize: '13px', fontStyle: 'italic' }}>
                                             Send a message to test your model...
                                         </div>
                                     )}
@@ -224,8 +224,8 @@ export function ServingView() {
                                             maxWidth: '80%',
                                             padding: '10px 14px',
                                             borderRadius: msg.role === 'user' ? '12px 12px 4px 12px' : '12px 12px 12px 4px',
-                                            background: msg.role === 'user' ? '#27272a' : 'rgba(168,85,247,0.1)',
-                                            border: `1px solid ${msg.role === 'user' ? '#3f3f46' : 'rgba(168,85,247,0.2)'}`,
+                                            background: msg.role === 'user' ? 'var(--lt-raised)' : 'color-mix(in srgb, var(--lt-signal) 10%, transparent)',
+                                            border: `1px solid ${msg.role === 'user' ? 'var(--lt-line-strong)' : 'color-mix(in srgb, var(--lt-signal) 20%, transparent)'}`,
                                             fontSize: '13px',
                                             lineHeight: 1.5,
                                         }}>
@@ -233,7 +233,7 @@ export function ServingView() {
                                         </div>
                                     ))}
                                     {inferring && (
-                                        <div style={{ alignSelf: 'flex-start', padding: '10px 14px', borderRadius: '12px 12px 12px 4px', background: 'rgba(168,85,247,0.1)', border: '1px solid rgba(168,85,247,0.2)', fontSize: '13px', color: '#a1a1aa' }}>
+                                        <div style={{ alignSelf: 'flex-start', padding: '10px 14px', borderRadius: '12px 12px 12px 4px', background: 'color-mix(in srgb, var(--lt-signal) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--lt-signal) 20%, transparent)', fontSize: '13px', color: 'var(--lt-fg-muted)' }}>
                                             <span style={{ animation: 'pulse 1s infinite' }}>●●●</span>
                                         </div>
                                     )}
@@ -246,12 +246,12 @@ export function ServingView() {
                                         onChange={e => setPrompt(e.target.value)}
                                         onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendPlaygroundMessage()}
                                         placeholder="Type a message and press Enter..."
-                                        style={{ flex: 1, background: '#18181b', border: '1px solid #27272a', borderRadius: '6px', padding: '10px 14px', color: '#fff', fontSize: '13px', outline: 'none' }}
+                                        style={{ flex: 1, background: 'var(--lt-panel)', border: '1px solid var(--lt-line)', borderRadius: '6px', padding: '10px 14px', color: 'var(--lt-fg-strong)', fontSize: '13px', outline: 'none' }}
                                     />
                                     <button
                                         onClick={sendPlaygroundMessage}
                                         disabled={!prompt.trim() || inferring}
-                                        style={{ background: '#fff', color: '#000', border: 'none', borderRadius: '6px', padding: '10px 16px', cursor: prompt.trim() && !inferring ? 'pointer' : 'not-allowed', opacity: prompt.trim() && !inferring ? 1 : 0.4 }}
+                                        style={{ background: 'var(--lt-signal)', color: 'var(--lt-signal-ink)', border: 'none', borderRadius: '6px', padding: '10px 16px', cursor: prompt.trim() && !inferring ? 'pointer' : 'not-allowed', opacity: prompt.trim() && !inferring ? 1 : 0.4 }}
                                     >
                                         <Send size={16} />
                                     </button>
@@ -269,12 +269,12 @@ export function ServingView() {
 
 function MetricCard({ title, icon, color, value, unit }: { title: string; icon: React.ReactNode; color: string; value: string; unit: string }) {
     return (
-        <div style={{ background: '#18181b', padding: '20px', borderRadius: '12px', border: '1px solid #27272a' }}>
+        <div style={{ background: 'var(--lt-panel)', padding: '20px', borderRadius: '12px', border: '1px solid var(--lt-line)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color, fontSize: '11px', fontWeight: 700, marginBottom: '12px' }}>
                 {icon} {title}
             </div>
-            <div style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'monospace' }}>
-                {value} <span style={{ fontSize: '13px', color: '#a1a1aa', fontWeight: 'normal' }}>{unit}</span>
+            <div style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
+                {value} <span style={{ fontSize: '13px', color: 'var(--lt-fg-muted)', fontWeight: 'normal' }}>{unit}</span>
             </div>
         </div>
     );
@@ -282,14 +282,14 @@ function MetricCard({ title, icon, color, value, unit }: { title: string; icon: 
 
 function MetricCardBar({ title, icon, color, value }: { title: string; icon: React.ReactNode; color: string; value: number }) {
     return (
-        <div style={{ background: '#18181b', padding: '20px', borderRadius: '12px', border: '1px solid #27272a' }}>
+        <div style={{ background: 'var(--lt-panel)', padding: '20px', borderRadius: '12px', border: '1px solid var(--lt-line)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color, fontSize: '11px', fontWeight: 700, marginBottom: '12px' }}>
                 {icon} {title}
             </div>
-            <div style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'monospace', marginBottom: '12px' }}>
-                {value.toFixed(1)}<span style={{ color: '#a1a1aa' }}>%</span>
+            <div style={{ fontSize: '28px', fontWeight: 700, fontFamily: 'var(--font-mono)', marginBottom: '12px' }}>
+                {value.toFixed(1)}<span style={{ color: 'var(--lt-fg-muted)' }}>%</span>
             </div>
-            <div style={{ background: '#27272a', height: '4px', borderRadius: '2px', overflow: 'hidden' }}>
+            <div style={{ background: 'var(--lt-raised)', height: '4px', borderRadius: '2px', overflow: 'hidden' }}>
                 <div style={{ width: `${value}%`, height: '100%', background: color, transition: 'width 0.3s ease' }} />
             </div>
         </div>
@@ -298,8 +298,8 @@ function MetricCardBar({ title, icon, color, value }: { title: string; icon: Rea
 
 function TelRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
     return (
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 12px', background: 'rgba(255,255,255,0.02)', borderRadius: '6px', marginBottom: '8px', border: '1px solid rgba(255,255,255,0.04)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#a1a1aa' }}>{icon}{label}</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 12px', background: 'color-mix(in srgb, var(--lt-fg-strong) 2%, transparent)', borderRadius: '6px', marginBottom: '8px', border: '1px solid var(--lt-line)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--lt-fg-muted)' }}>{icon}{label}</div>
             <div style={{ fontSize: '13px', fontWeight: 600 }}>{value}</div>
         </div>
     );
@@ -307,8 +307,8 @@ function TelRow({ icon, label, value }: { icon: React.ReactNode; label: string; 
 
 function Panel({ title, children, style }: { title: string; children: React.ReactNode; style?: React.CSSProperties }) {
     return (
-        <div style={{ background: '#18181b', borderRadius: '12px', border: '1px solid #27272a', padding: '20px', ...style }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', fontWeight: 700, color: '#52525b', marginBottom: '16px', letterSpacing: '1px' }}>
+        <div style={{ background: 'var(--lt-panel)', borderRadius: '12px', border: '1px solid var(--lt-line)', padding: '20px', ...style }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', fontWeight: 700, color: 'var(--lt-fg-faint)', marginBottom: '16px', letterSpacing: '1px' }}>
                 <Terminal size={12} /> {title}
             </div>
             {children}

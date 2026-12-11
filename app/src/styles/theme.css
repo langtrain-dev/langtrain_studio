@@ -1,36 +1,58 @@
-/* Langtrain Studio Design System
- * Synced with Swift DesignSystem.swift
- */
+/* Langtrain Studio: the app's styles, on the shared Langtrain design tokens. */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
 
 :root {
-  /* Colors - Background (matched to Centralized Design System) */
-  --bg-primary: #0D0D0F;
-  --bg-sidebar: #0F0F11;
-  --bg-card: #17171A;
-  --bg-elevated: #1F1F22;
-  --bg-glass: rgba(23, 23, 26, 0.7);
-  --border-color: #27272A;
+  /* Everything below reads the brand tokens (brand.css), which are synced
+     from langtrain.dev: `pnpm sync:brand`. Change colours there, not here. */
+  --bg-primary: var(--lt-bg);
+  --bg-sidebar: var(--lt-inset);
+  --bg-card: var(--lt-panel);
+  --bg-elevated: var(--lt-raised);
+  --bg-glass: color-mix(in srgb, var(--lt-panel) 70%, transparent);
+  --border-color: var(--lt-line);
 
-  /* Colors - Text */
-  --text-primary: #FFFFFF;
-  --text-secondary: #A1A1AA;
-  --text-tertiary: #71717A;
+  --text-primary: var(--lt-fg-strong);
+  --text-secondary: var(--lt-fg-muted);
+  --text-tertiary: var(--lt-fg-faint);
 
-  /* Colors - Accent (Synced with langtrain-web brand) */
-  --accent-electric: #7C3AED;
-  --accent-purple: #A855F7;
-  --accent-cyan: #00F2FF;
-  --accent-green: #22C55E;
-  --accent-emerald: #10B981;
-  --accent-red: #EF4444;
-  --accent-blue: #3B82F6;
-  --accent-orange: #F97316;
-  --accent-yellow: #FACC15;
+  /* Older accent names. Signal is the one colour for actions and focus; the
+     rest are states. */
+  --accent-electric: var(--lt-signal);
+  --accent-purple: var(--lt-signal);
+  --accent-cyan: var(--lt-signal);
+  --color-electric: var(--lt-signal);
+  --color-purple: var(--lt-signal);
+  --accent-blue: var(--lt-sky);
+  --accent-green: var(--lt-mint);
+  --accent-emerald: var(--lt-mint);
+  --accent-red: var(--lt-rose);
+  --accent-orange: var(--lt-amber);
+  --accent-yellow: var(--lt-amber);
 
-  /* Brand primary */
-  --color-electric: #7C3AED;
-  --color-purple: #A855F7;
-
+  /* Names the Data Curation view uses that were never defined. */
+  --accent-blue-subtle: color-mix(in srgb, var(--lt-sky) 14%, transparent);
+  --accent-green-subtle: color-mix(in srgb, var(--lt-mint) 14%, transparent);
+  --accent-orange-subtle: color-mix(in srgb, var(--lt-amber) 14%, transparent);
+  --bg-secondary: var(--lt-panel);
+  --surface-primary: var(--lt-panel);
+  --surface-secondary: var(--lt-raised);
+  --surface-tertiary: var(--lt-selected);
+  --border-default: var(--lt-line-strong);
+  --border-subtle: var(--lt-line);
+  --text-danger: var(--lt-rose);
 
   /* Spacing */
   --space-xs: 4px;
@@ -48,10 +70,10 @@
   --radius-full: 9999px;
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  --font-display: 'Space Grotesk', var(--font-sans);
-  --font-gabarito: 'Gabarito', sans-serif;
+  --font-sans: var(--lt-font-sans);
+  --font-mono: var(--lt-font-mono);
+  --font-display: var(--lt-font-sans);
+  --font-gabarito: var(--lt-font-sans);
 
   /* Font Sizes */
   --text-xs: 11px;
@@ -88,7 +110,8 @@ body,
 body {
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  color: var(--text-primary);
+  color: var(--lt-fg);
+  color-scheme: dark;
   background-color: var(--bg-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
